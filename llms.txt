@@ -1,0 +1,43 @@
+# Product Designer Agent
+
+> Product Designer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from. Free under Apache-2.0.
+
+Product Designer Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/product-designer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.1.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/product-designer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/product-designer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [capture-and-galleries.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/capture-and-galleries.md): reference the skill loads on demand
+- [handoff-template.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/handoff-template.md): reference the skill loads on demand
+- [phone-and-accessibility.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/phone-and-accessibility.md): reference the skill loads on demand
+- [state-inventory.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/state-inventory.md): reference the skill loads on demand
+- [usability-test.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/usability-test.md): reference the skill loads on demand
+- [user-flows.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/user-flows.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/worked-example.md): reference the skill loads on demand
+- [house-look-defaults.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/house-look-defaults.md): reference the skill loads on demand
+- [sample-data-and-references.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/sample-data-and-references.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/product-designer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/product-designer-agent` then `/plugin install product-designer-agent@product-designer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/CITATION.cff): how to cite this repo
