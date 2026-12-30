@@ -119,27 +119,27 @@
 <line x1="763.5" y1="584.5" x2="949.4" y2="340.5" stroke="#F08BB4" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="798.3" y1="78.6" x2="799.1" y2="146.5" stroke="#F08BB4" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="798.3" y1="78.6" x2="949.4" y2="340.5" stroke="#F08BB4" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="1114.6" cy="554.5" r="20" fill="url(#halo)"/>
+<circle cx="1114.6" cy="554.5" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="1114.6" cy="554.5" r="4.2" fill="#F08BB4"/>
-<circle cx="1114.6" cy="554.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="1066.4" cy="475.5" r="20" fill="url(#halo)"/>
+<circle cx="1114.6" cy="554.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="1066.4" cy="475.5" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="1066.4" cy="475.5" r="4.2" fill="#F08BB4"/>
-<circle cx="1066.4" cy="475.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="949.4" cy="340.5" r="20" fill="url(#halo)"/>
+<circle cx="1066.4" cy="475.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="949.4" cy="340.5" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="949.4" cy="340.5" r="4.2" fill="#F08BB4"/>
-<circle cx="949.4" cy="340.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="799.1" cy="146.5" r="20" fill="url(#halo)"/>
+<circle cx="949.4" cy="340.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="799.1" cy="146.5" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="799.1" cy="146.5" r="4.2" fill="#F08BB4"/>
-<circle cx="799.1" cy="146.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="892.3" cy="448.3" r="20" fill="url(#halo)"/>
+<circle cx="799.1" cy="146.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="892.3" cy="448.3" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="892.3" cy="448.3" r="4.2" fill="#F08BB4"/>
-<circle cx="892.3" cy="448.3" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="763.5" cy="584.5" r="20" fill="url(#halo)"/>
+<circle cx="892.3" cy="448.3" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="763.5" cy="584.5" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="763.5" cy="584.5" r="4.2" fill="#F08BB4"/>
-<circle cx="763.5" cy="584.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="798.3" cy="78.6" r="20" fill="url(#halo)"/>
+<circle cx="763.5" cy="584.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="798.3" cy="78.6" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="798.3" cy="78.6" r="4.2" fill="#F08BB4"/>
-<circle cx="798.3" cy="78.6" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
+<circle cx="798.3" cy="78.6" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
 <circle cx="1271.2" cy="425.4" r="0.7" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="1208.5" cy="17.4" r="0.5" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="965.4" cy="624.6" r="0.8" fill="#7C776E" fill-opacity=".5"/>
@@ -202,9 +202,9 @@
 <circle cx="637.2" cy="181.5" r="0.6" fill="#7C776E" fill-opacity=".5"/>
 <rect width="1280" height="640" fill="url(#fade)"/>
 </g>
-<rect x="72" y="68" width="278" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="72" y="68" width="404" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="89" cy="83" r="4.5" fill="#F08BB4"/>
-<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  DESIGN</text>
+<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  DESIGN</text>
 <text x="69" y="298" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.7" fill="#F6F3EC">Product Designer Agent</text>
 <text x="72" y="350" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">Every state of every screen as comparable options</text>
 <rect x="72.5" y="516.5" width="719" height="52" rx="26" fill="#15151A" stroke="#2A2A31"/>
