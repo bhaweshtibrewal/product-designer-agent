@@ -1,25 +1,82 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Product Designer Agent: Every state of every screen as comparable options. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Product Designer Agent: Every state of every screen as comparable options. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Product Designer Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/product-designer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/product-designer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/product-designer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/product-designer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/product-designer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/product-designer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/product-designer-agent/SKILL.md)
+<h3>The product designer that draws the expired, empty and error screens too.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/product-designer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a one-line brief for an invite flow, then the error and expired states that brief left out." width="100%"></picture></p>
 
 </div>
 
 **Product Designer Agent** is a free, open-source AI agent skill. It draws every state of every screen as comparable options and hands engineering a precise picture. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Pick by looking</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Pick by looking: quoted from the worked example" width="470">
+
+You get the options side by side with what each costs to build and what you lose without it.
+
+<br clear="all">
+
+<h3>Each role sees its own screen</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Each role sees its own screen: quoted from the worked example" width="470">
+
+The same state is worked out for everyone who can open it, so viewers are not an afterthought.
+
+<br clear="all">
+
+<h3>Five people before you build</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Five people before you build: quoted from the worked example" width="470">
+
+It writes the test plan and turns what people did into changes.
+
+<br clear="all">
+
+<h3>Checked at phone size</h3>
+
+<img align="right" src="assets/row-4.svg" alt="Checked at phone size: quoted from the worked example" width="470">
+
+Tap targets, text size and contrast are measured, not judged by eye.
+
+<br clear="all">
+
+**What it won't do:** the visual system or brand look (use the [Design Lead Agent](https://github.com/bhaweshtibrewal/design-lead-agent)) or building the components (use the [UI Engineer Agent](https://github.com/bhaweshtibrewal/ui-engineer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The Product Designer agent turns a spec into screens people can use, and draws instead of describing.
+
+1. **User flows.** A flow table and a Mermaid chart: entry points, happy path, every error branch and every exit.
+2. **State inventory.** One table per screen, before any drawing.
+3. **Rendered options.** Two to four comparable options with a build cost line each, sent to the design lead's
+   decision page.
+4. **Safe captures.** A local harness and a documented Playwright command at 1440 and 390 px in each theme.
+5. **Phone and accessibility pass.** Touch targets, field sizes, computed contrast and status beyond colour.
+6. **Five-user usability test.** Tasks, script, notes table and how to read five results.
+7. **Hand-off.** A picture plus notes engineers can build from.
+8. **House-look defaults.** The shared never-list, switchable item by item in the design doc.
+9. **Original layouts and safe samples.** References set the bar but not the layout, and sample data uses a checked
+   invented company with computed numbers.
+10. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/product-designer-agent.md`, detects what it
+    can and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+</details>
 
 ## Quick install
 
@@ -45,23 +102,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-The Product Designer agent turns a spec into screens people can use, and draws instead of describing.
-
-1. **User flows.** A flow table and a Mermaid chart: entry points, happy path, every error branch and every exit.
-2. **State inventory.** One table per screen, before any drawing.
-3. **Rendered options.** Two to four comparable options with a build cost line each, sent to the design lead's
-   decision page.
-4. **Safe captures.** A local harness and a documented Playwright command at 1440 and 390 px in each theme.
-5. **Phone and accessibility pass.** Touch targets, field sizes, computed contrast and status beyond colour.
-6. **Five-user usability test.** Tasks, script, notes table and how to read five results.
-7. **Hand-off.** A picture plus notes engineers can build from.
-8. **House-look defaults.** The shared never-list, switchable item by item in the design doc.
-9. **Original layouts and safe samples.** References set the bar but not the layout, and sample data uses a checked
-   invented company with computed numbers.
-10. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/product-designer-agent.md`, detects what it
-    can and asks at most 5 questions with defaults (never a secret, never over your edits).
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -70,6 +112,29 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 asks at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use
 the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only
 the name of an environment variable) and never overwrites a line you edited.
+
+## How it works
+
+1. The skill is one folder: `skills/product-designer-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes. Never draw a feature the product cannot deliver.
+- Draw, don't describe. A decision is made by looking at options side by side.
+- Use the design system's tokens and components. Never invent colours or one-off styles.
+- Use placeholder names in drawings: Company A, Company B, User 1. Never real-sounding invented names.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -93,23 +158,10 @@ Draw three options for the empty project screen at 1440 and 390 px in light and 
 Plan a five-user usability test for the new checkout flow and give me the notes table to fill in.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/product-designer-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes. Never draw a feature the product cannot deliver.
-- Draw, don't describe. A decision is made by looking at options side by side.
-- Use the design system's tokens and components. Never invent colours or one-off styles.
-- Use placeholder names in drawings: Company A, Company B, User 1. Never real-sounding invented names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -117,7 +169,7 @@ Product Designer Agent is one folder in the open Agent Skills format (`skills/pr
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install product-designer-agent@xtarvrse-skills` or copy `skills/product-designer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install product-designer-agent@bhaweshtibrewal` or copy `skills/product-designer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/product-designer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -138,15 +190,20 @@ git clone https://github.com/bhaweshtibrewal/product-designer-agent
 mkdir -p ~/.agents/skills && cp -R product-designer-agent/skills/product-designer-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Product Designer Agent?
 
-Product Designer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It draws every state of every screen as comparable options and hands engineering a precise picture.
+Product Designer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It draws every state of every screen as comparable options and hands engineering a precise picture.
 
 ### Is Product Designer Agent a Claude skill?
 
-Yes. Product Designer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Product Designer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Product Designer Agent work with ChatGPT and Gemini?
 
@@ -168,13 +225,18 @@ Run `npx skills add bhaweshtibrewal/product-designer-agent`. The other routes ar
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install product-designer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install product-designer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -206,6 +268,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -219,7 +286,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -236,6 +303,8 @@ pip install skills-ref && agentskills validate skills/product-designer-agent   #
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -255,4 +324,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Product Designer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

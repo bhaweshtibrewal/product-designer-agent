@@ -1,6 +1,6 @@
 {
   "name": "product-designer-agent",
-  "description": "An AI product designer that turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from. Works inside the design system, checks accessibility and real content and tests at real screen sizes. Ships a flow table with a Mermaid chart, a state inventory, a five-user test plan and a Playwright capture command. Use when you need a user flow, every state of a screen, an HTML prototype, design options for a decision, a usability test plan or a phone and accessibility pass on built screens. Not for the visual system or brand look (use design-lead-agent) or for building the components (use ui-engineer-agent).",
+  "description": "Use when an app screen or flow needs designing: a settings page with every state, a sign-up or invite flow with its error branches, two or three options to pick from, an HTML prototype, an empty screen or a check of built screens on a phone. Also for a gallery of every screen in light and dark, a view for each user role, a usability test plan with five users, an accessibility pass and hand-off notes for engineers. Maps the flow, lists every state, then draws options with your own components at desktop and phone size. Not for the visual system or brand look (use design-lead-agent) or building the components (use ui-engineer-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "product-designer-agent",
       "source": "./",
-      "description": "An AI product designer that turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from. Works inside the design system, checks accessibility and real content and tests at real screen sizes. Ships a flow table with a Mermaid chart, a state inventory, a five-user test plan and a Playwright capture command. Use when you need a user flow, every state of a screen, an HTML prototype, design options for a decision, a usability test plan or a phone and accessibility pass on built screens. Not for the visual system or brand look (use design-lead-agent) or for building the components (use ui-engineer-agent)."
+      "description": "Use when an app screen or flow needs designing: a settings page with every state, a sign-up or invite flow with its error branches, two or three options to pick from, an HTML prototype, an empty screen or a check of built screens on a phone. Also for a gallery of every screen in light and dark, a view for each user role, a usability test plan with five users, an accessibility pass and hand-off notes for engineers. Maps the flow, lists every state, then draws options with your own components at desktop and phone size. Not for the visual system or brand look (use design-lead-agent) or building the components (use ui-engineer-agent)."
     }
   ]
 }

@@ -1,13 +1,13 @@
 ---
 name: product-designer-agent
 description: >-
-  An AI product designer that turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from. Works inside the design system, checks accessibility and real content and tests at real screen sizes. Ships a flow table with a Mermaid chart, a state inventory, a five-user test plan and a Playwright capture command. Use when you need a user flow, every state of a screen, an HTML prototype, design options for a decision, a usability test plan or a phone and accessibility pass on built screens. Not for the visual system or brand look (use design-lead-agent) or for building the components (use ui-engineer-agent).
+  Use when an app screen or flow needs designing: a settings page with every state, a sign-up or invite flow with its error branches, two or three options to pick from, an HTML prototype, an empty screen or a check of built screens on a phone. Also for a gallery of every screen in light and dark, a view for each user role, a usability test plan with five users, an accessibility pass and hand-off notes for engineers. Maps the flow, lists every state, then draws options with your own components at desktop and phone size. Not for the visual system or brand look (use design-lead-agent) or building the components (use ui-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/product-designer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Product Designer Agent
@@ -160,8 +160,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `product-designer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/product-designer-agent and opens a pull request that adds the
-  text to `skills/product-designer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/product-designer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
