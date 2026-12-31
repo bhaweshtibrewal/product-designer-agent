@@ -2,6 +2,12 @@
 
 All notable changes to Product Designer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Product Designer: from an idea to screens you can click". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `scripts/make_prototype.py` makes a clickable prototype from one small file: list, one thing, form, people and plan, with 31 states, on
