@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Product Designer Agent: Every state of every screen as comparable options. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Product Designer Agent: One sentence about your app in, a prototype you can click out. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Product Designer Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-<h3>The product designer that draws the expired, empty and error screens too.</h3>
+<h3>One sentence about your app in, a prototype you can click out.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a one-line brief for an invite flow, then the error and expired states that brief left out." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of make_prototype.py: an invented plant app gets 5 screens in 31 states, and nine sentences that promise something are listed to check." width="100%"></picture></p>
 
 </div>
 
@@ -25,19 +25,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Pick by looking</h3>
+<h3>The screens nobody thinks of</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Pick by looking: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="The screens nobody thinks of: quoted from the worked example" width="470">
 
-You get the options side by side with what each costs to build and what you lose without it.
+You see the empty, refused and read only states before your users do. Then you decide.
 
 <br clear="all">
 
-<h3>Each role sees its own screen</h3>
+<h3>Pick by looking</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Each role sees its own screen: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="Pick by looking: quoted from the worked example" width="470">
 
-The same state is worked out for everyone who can open it, so viewers are not an afterthought.
+You get the options side by side with what each costs to build and what you lose without it.
 
 <br clear="all">
 
@@ -74,10 +74,19 @@ Tap targets, text size and contrast are measured, not judged by eye.
 
 </details>
 
-## What the script does not do
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
 
-`make_prototype.py` writes one HTML file that needs no server and loads nothing from outside. It stores nothing and cannot say whether people
-want your app.
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/product-designer-agent
+cd product-designer-agent/skills/product-designer-agent
+python3 scripts/make_prototype.py assets/sample-app.json --out prototype.html --states states.md
+```
+
+</details>
 
 ## Quick install
 
@@ -154,6 +163,16 @@ Draw three options for the empty project screen at 1440 and 390 px in light and 
 
 Plan a five-user usability test for the new checkout flow and give me the notes table to fill in.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`make_prototype.py` writes one HTML file that needs no server and loads nothing from outside. It stores nothing and cannot say whether people
+want your app.
 
 </details>
 
