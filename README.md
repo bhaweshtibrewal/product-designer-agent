@@ -19,24 +19,11 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Product Designer Agent** is a free, open-source AI agent skill. It draws every state of every screen as comparable options and hands engineering a precise picture. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
-
-## What it does
-
-**One sentence about your app in, a prototype you can click out.** With the screens nobody thinks of before users find them:
+**Product Designer Agent** is a free, open-source AI agent skill. It makes a clickable prototype of your app from one sentence. The empty, error, refused and read-only screens are drawn too, so engineering gets a precise picture. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 <img src="examples/states-phone.png" alt="Eight states of the list screen of the invented app Potplan side by side: normal, empty, loading, error, partial, long, no result and read only" width="100%">
 
-```text
-$ python3 scripts/make_prototype.py assets/sample-app.json --out prototype.html --states states.md
-prototype.html: 5 screens, 31 states, phone and desktop, light and dark.
-IS THIS TRUE? The prototype promises:
-  It is gone for everybody. You cannot bring it back.
-  Your card was refused. Everything works for 7 more days.
-```
-
-Shortened. One HTML file, no server, nothing loaded from outside. It stores nothing and cannot say whether people want your app. Run it
-inside `skills/product-designer-agent/`.
+## What it does
 
 <h3>Pick by looking</h3>
 
@@ -86,6 +73,11 @@ Tap targets, text size and contrast are measured, not judged by eye.
 9. **Self-setup.** It reads `.crew/profile.md` and `.crew/product-designer-agent.md` if they exist and asks at most 3 questions with defaults (never a secret, never over your edits).
 
 </details>
+
+## What the script does not do
+
+`make_prototype.py` writes one HTML file that needs no server and loads nothing from outside. It stores nothing and cannot say whether people
+want your app.
 
 ## Quick install
 
