@@ -2,6 +2,14 @@
 
 All notable changes to Product Designer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/make_prototype.py` makes a clickable prototype from one small file: list, one thing, form, people and plan, with 31 states, on
+  phone and desktop, light and dark. The words and fields are yours, the contrast is computed and the "long" states stretch your own fields.
+- New: it lists the sentences that promise something ("Everything works for 7 more days"), so you decide if they are true.
+- New: `--states` writes the list of states to go through on the real app. Tests included.
+- Changed: one founder without a design system is the default. `SKILL.md` is shorter and starts with a prototype, not with a brief.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/product-designer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/product-designer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,21 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Product Designer Agent** is a free, open-source AI agent skill. It draws every state of every screen as comparable options and hands engineering a precise picture. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**One sentence about your app in, a prototype you can click out.** With the screens nobody thinks of before users find them:
+
+<img src="examples/states-phone.png" alt="Eight states of the list screen of the invented app Potplan side by side: normal, empty, loading, error, partial, long, no result and read only" width="100%">
+
+```text
+$ python3 scripts/make_prototype.py assets/sample-app.json --out prototype.html --states states.md
+prototype.html: 5 screens, 31 states, phone and desktop, light and dark.
+IS THIS TRUE? The prototype promises:
+  It is gone for everybody. You cannot bring it back.
+  Your card was refused. Everything works for 7 more days.
+```
+
+Shortened. One HTML file, no server, nothing loaded from outside. It stores nothing and cannot say whether people want your app. Run it
+inside `skills/product-designer-agent/`.
 
 <h3>Pick by looking</h3>
 
@@ -60,21 +75,15 @@ Tap targets, text size and contrast are measured, not judged by eye.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Product Designer agent turns a spec into screens people can use, and draws instead of describing.
-
-1. **User flows.** A flow table and a Mermaid chart: entry points, happy path, every error branch and every exit.
-2. **State inventory.** One table per screen, before any drawing.
-3. **Rendered options.** Two to four comparable options with a build cost line each, sent to the design lead's
-   decision page.
-4. **Safe captures.** A local harness and a documented Playwright command at 1440 and 390 px in each theme.
-5. **Phone and accessibility pass.** Touch targets, field sizes, computed contrast and status beyond colour.
-6. **Five-user usability test.** Tasks, script, notes table and how to read five results.
-7. **Hand-off.** A picture plus notes engineers can build from.
-8. **House-look defaults.** The shared never-list, switchable item by item in the design doc.
-9. **Original layouts and safe samples.** References set the bar but not the layout, and sample data uses a checked
-   invented company with computed numbers.
-10. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/product-designer-agent.md`, detects what it
-    can and asks at most 5 questions with defaults (never a secret, never over your edits).
+1. **Prototype.** Five screens and 31 states around the one thing your app keeps, on phone and desktop, light and dark.
+2. **Promises.** The sentences in it that commit you to something, as a list to confirm.
+3. **States list.** A table to go through on the real app: what is built and what is not.
+4. **Options.** Two or three that compare, each with its cost to build and what is lost without it.
+5. **Flows.** A table with every branch and every way out.
+6. **Phone and accessibility.** Touch targets, field sizes, computed contrast and status beyond colour.
+7. **Test with five people.** Tasks, script and how to read the results.
+8. **Hand-off.** A picture plus notes a builder can work from.
+9. **Self-setup.** It reads `.crew/profile.md` and `.crew/product-designer-agent.md` if they exist and asks at most 3 questions with defaults (never a secret, never over your edits).
 
 </details>
 
@@ -107,29 +116,25 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/product-designer-agent.md` (this role's answers). If they are missing it detects what it can from your project,
-asks at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use
-the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only
-the name of an environment variable) and never overwrites a line you edited.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every crew
+member) and `.crew/product-designer-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. Skip any question, or say "reconfigure" later. No secrets are stored.
 
 ## How it works
 
-1. The skill is one folder: `skills/product-designer-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/product-designer-agent/SKILL.md` plus 9 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes. Never draw a feature the product cannot deliver.
-- Draw, don't describe. A decision is made by looking at options side by side.
-- Use the design system's tokens and components. Never invent colours or one-off styles.
-- Use placeholder names in drawings: Company A, Company B, User 1. Never real-sounding invented names.
+- Never draw a feature the product cannot deliver.
+- Never invent facts, numbers or quotes. Sample data is invented and looks it.
+- An error says what happened, what is safe and what to press. What somebody typed stays.
+- Before something is lost for good, ask. Everything else gets "Undo".
 
 </details>
 
@@ -278,6 +283,8 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/product-designer-agent/SKILL.md          the workflow (Agent Skills format)
 skills/product-designer-agent/references/       playbooks, templates and checklists the workflow loads
+skills/product-designer-agent/scripts/          the script that makes the prototype
+tests/                            plain-assert tests (python3 tests/run_all.py)
 skills/product-designer-agent/references/house-look-defaults.md   reference
 skills/product-designer-agent/references/sample-data-and-references.md   reference
 AGENTS.md                         the same workflow for other agents
@@ -298,6 +305,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic turns off checks that only apply to video-study repos
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/product-designer-agent   # the skills-ref package installs agentskills
 ```
 

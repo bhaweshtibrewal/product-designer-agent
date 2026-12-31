@@ -5,9 +5,9 @@
 Product Designer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/product-designer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
-Self-setup: on first use it reads .crew/profile.md and .crew/product-designer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+Self-setup: on first use it reads .crew/profile.md and .crew/product-designer-agent.md, detects what it can and asks at most 3 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
@@ -21,6 +21,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/product-designer-ag
 - [README](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [make_prototype.py](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/scripts/make_prototype.py): standard-library script that makes the prototype
 - [capture-and-galleries.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/capture-and-galleries.md): reference the skill loads on demand
 - [handoff-template.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/handoff-template.md): reference the skill loads on demand
 - [phone-and-accessibility.md](https://github.com/bhaweshtibrewal/product-designer-agent/blob/main/skills/product-designer-agent/references/phone-and-accessibility.md): reference the skill loads on demand

@@ -1,6 +1,6 @@
 {
   "name": "product-designer-agent",
-  "description": "Use when an app screen or flow needs designing: a settings page with every state, a sign-up or invite flow with its error branches, two or three options to pick from, an HTML prototype, an empty screen or a check of built screens on a phone. Also for a gallery of every screen in light and dark, a view for each user role, a usability test plan with five users, an accessibility pass and hand-off notes for engineers. Maps the flow, lists every state, then draws options with your own components at desktop and phone size. Not for the visual system or brand look (use design-lead-agent) or building the components (use ui-engineer-agent).",
+  "description": "Use when an app screen or flow needs designing: a first prototype of an app from one sentence, a settings page with every state, a sign-up or invite flow with its error branches, two or three options to pick from, an HTML prototype, an empty screen or a check of built screens on a phone. Also for a gallery of every screen in light and dark, a view for each user role, a usability test plan with five users, an accessibility pass and hand-off notes for engineers. Makes a clickable prototype with five screens and 31 states around the thing your app is about and lists the promises it makes. Not for the visual system or brand look (use design-lead-agent) or building the components (use ui-engineer-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "product-designer-agent",
       "source": "./",
-      "description": "Use when an app screen or flow needs designing: a settings page with every state, a sign-up or invite flow with its error branches, two or three options to pick from, an HTML prototype, an empty screen or a check of built screens on a phone. Also for a gallery of every screen in light and dark, a view for each user role, a usability test plan with five users, an accessibility pass and hand-off notes for engineers. Maps the flow, lists every state, then draws options with your own components at desktop and phone size. Not for the visual system or brand look (use design-lead-agent) or building the components (use ui-engineer-agent)."
+      "description": "Use when an app screen or flow needs designing: a first prototype of an app from one sentence, a settings page with every state, a sign-up or invite flow with its error branches, two or three options to pick from, an HTML prototype, an empty screen or a check of built screens on a phone. Also for a gallery of every screen in light and dark, a view for each user role, a usability test plan with five users, an accessibility pass and hand-off notes for engineers. Makes a clickable prototype with five screens and 31 states around the thing your app is about and lists the promises it makes. Not for the visual system or brand look (use design-lead-agent) or building the components (use ui-engineer-agent)."
     }
   ]
 }

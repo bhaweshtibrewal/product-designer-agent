@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prototype</title>
+<style>
+/*TOKENS*/
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:16px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.kit{display:grid;grid-template-columns:232px 1fr;min-height:100%;background:#E9E9E6;color:#1B1B1B}
+.kit>nav{padding:20px 14px;background:#F6F6F4;border-right:1px solid #D9D9D5;font-size:14px}
+.kit>nav h1{font-size:15px;margin:0 8px 14px}.kit>nav h2{font-size:12px;font-weight:600;color:#5A5A5A;margin:18px 8px 4px}
+.kit button{font:inherit;cursor:pointer}.kit>nav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;padding:7px 8px;border-radius:7px}
+.kit>nav button:hover{background:#E9E9E6}.kit>nav button[aria-current=true]{background:#1B1B1B;color:#fff}
+.stage{padding:24px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;align-content:flex-start;overflow:auto}
+.frame{background:var(--bg);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.06);position:relative;container-type:inline-size;display:flex;flex-direction:column}
+.frame.phone{width:390px;min-height:760px}.frame.desk{width:min(1120px,100%);min-height:680px}.cap{font-size:13px;margin:0 0 8px;color:#444;font-weight:600}
+.cap span{font-weight:400;color:#666;display:block}
+/* the app itself: copy from here */
+.app{flex:1;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:16px}
+.app *{overflow-wrap:anywhere}.bar{display:flex;align-items:center;gap:4px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar b{font-size:16px;margin-right:auto;letter-spacing:-.01em;padding-right:8px}.bar button{border:0;background:none;color:var(--soft);min-height:44px;padding:0 10px;border-radius:9px}
+.bar button[aria-current=true]{color:var(--ink);font-weight:650}.bar button:hover{background:var(--fill)}
+.main{padding:24px 16px 32px;width:100%;max-width:960px;margin:0 auto;flex:1}.main.narrow{max-width:560px}
+.app h2{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:0;text-wrap:balance}.app p{margin:0}.soft{color:var(--soft)}.small{font-size:14px}
+.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap}.top>div:first-child{flex:1 1 200px}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:11px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--on)}.btn.no{background:var(--bad);border-color:var(--bad);color:var(--onbad)}
+.btn:disabled{opacity:.55;cursor:default}.app :focus-visible,.kit :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.list li+li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:14px 16px;min-height:64px;align-items:center;cursor:pointer}
+.row:hover{background:var(--fill)}.row strong{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row .meta{grid-column:1;color:var(--soft);font-size:14px}.row .tag{grid-row:1/3;grid-column:2}
+.head{display:none}.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--fill);color:var(--ink);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag.warn{background:var(--warnbg);color:var(--warn)}.field{display:block;margin:0 0 18px}.field>span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field input,.field select,.search{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 14px;border-radius:11px;border:1px solid var(--line2);background:var(--bg);color:var(--ink)}
+.field.err input,.field.err select{border:2px solid var(--bad)}.field em{display:block;font-style:normal;color:var(--badtext);font-size:14px;margin-top:6px}.search{margin-bottom:14px}
+.note{padding:14px 16px;border-radius:12px;background:var(--fill);margin-bottom:18px;display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.note p{flex:1 1 190px}
+.note.bad{background:var(--badbg);color:var(--badtext)}.note .btn{background:transparent;border-color:currentColor;color:inherit}
+.empty{padding:44px 20px;border:1px dashed var(--line2);border-radius:16px;text-align:center;display:grid;gap:10px;justify-items:center}.empty p{max-width:34ch}.empty .btn{margin-top:8px}
+.bone{height:14px;border-radius:7px;background:var(--fill);margin:6px 0}.facts{margin:0 0 24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:12px;padding:13px 16px}.facts div+div{border-top:1px solid var(--line)}.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:550}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.back{border:0;background:none;color:var(--soft);font:inherit;min-height:44px;padding:0;cursor:pointer}
+.veil{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;padding:12px;z-index:2}.ask{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;width:100%;max-width:440px;margin:0 auto;display:grid;gap:12px}
+.ask .btn{width:100%}.meter{height:10px;border-radius:9px;background:var(--fill);overflow:hidden;margin:10px 0 8px}.meter i{display:block;height:100%;background:var(--accent)}
+.meter.full i{background:var(--bad)}.price{font-size:32px;font-weight:700;letter-spacing:-.03em}
+@container (min-width:700px){.main{padding:36px 32px 48px}.app h2{font-size:28px}.veil{align-items:center}.list.wide .row{grid-template-columns:2fr repeat(var(--n),1fr)}.list.wide .row .meta{display:none}.list.wide .row .cell{display:block}
+.list.wide .row .tag{grid-row:auto;grid-column:auto;justify-self:start}.head{display:grid;grid-template-columns:2fr repeat(var(--n),1fr);gap:14px;padding:10px 16px;color:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}.acts .btn{min-width:120px}}
+.cell{display:none;min-width:0}
+@media (prefers-reduced-motion:no-preference){.bone{animation:b 1.4s ease-in-out infinite alternate}@keyframes b{to{opacity:.45}}}
+@media (max-width:760px){.kit{display:block}.kit>nav{border:0}.stage{padding:16px}.frame.phone,.frame.desk{width:100%}}
+</style></head><body><div class="kit"><nav id="nav"></nav><div class="stage" id="stage"></div></div>
+<script id="app" type="application/json">/*APP*/</script>
+<script>
+(()=>{"use strict";
+const A=JSON.parse(document.getElementById("app").textContent),W=A.words;
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const T=(k,v={})=>E((W[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??A[x]??""));
+const STATES=A.states;let S={screen:"list",state:"normal",dark:false,wide:false,all:false,i:0};
+const F=A.fields,val=(r,j)=>{const v=r[j]??"";return F[j].unit&&v!==""?v+" "+F[j].unit:v},st=F.findIndex(f=>f.type==="status");
+const tag=v=>v===""?"":`<span class="tag ${v===A.alert?"warn":""}">${E(v)}</span>`;
+const btn=(t,go,c="",x="")=>`<button class="btn ${c}" ${go?`data-go="${go}"`:""} ${x}>${t}</button>`;
+const note=(t,b="",bad=1)=>`<div class="note ${bad?"bad":""}" role="${bad?"alert":"status"}"><p>${t}</p>${b}</div>`;
+const bones=n=>Array.from({length:n},(_,i)=>`<li style="padding:16px"><div class="bone" style="width:${70-i*7}%"></div><div class="bone" style="width:${40-i*3}%"></div></li>`).join("");
+const top=(t,sub,b="")=>`<div class="top"><div><h2>${t}</h2>${sub?`<p class="soft">${sub}</p>`:""}</div>${b}</div>`;
+function rows(list){const cols=F.map((_,j)=>j).slice(1,5);return `<ul class="list wide" style="--n:${cols.length}"><li class="head" aria-hidden="true"><span>${E(F[0].name)}</span>${cols.map(j=>`<span>${E(F[j].name)}</span>`).join("")}</li>`+
+list.map((r,i)=>`<li><button class="row" data-go="detail:normal:${i}"><strong>${E(r[0])}</strong>${cols.map(j=>j===st?tag(r[j]):`<span class="cell">${E(val(r,j))}</span>`).join("")}<span class="meta">${E(cols.filter(j=>j!==st&&(r[j]??"")!=="").slice(0,2).map(j=>F[j].name+": "+val(r,j)).join(" · "))}</span></button></li>`).join("")+`</ul>`}
+const add=()=>btn(T("add"),"form:new","go"),ask=(t,p,yes,go,back)=>`<div class="veil"><div class="ask" role="alertdialog" aria-label="${t}"><h2>${t}</h2><p class="soft">${p}</p>${btn(yes,go,"no")}${btn(T("keep"),back)}</div></div>`;
+const V={
+list(s){const n={count:A.rows.length};if(s==="empty")return `<div class="empty"><h2>${T("emptyTitle")}</h2><p class="soft">${T("emptyText")}</p>${add()}</div>`;
+ if(s==="loading")return top(T("listTitle"),T("loading"))+`<ul class="list" aria-busy="true">${bones(5)}</ul>`;
+ if(s==="error")return top(T("listTitle"),"")+note(T("loadFailed"),btn(T("again"),"list:normal"));
+ const q=`<input class="search" type="search" aria-label="${T("search")}" placeholder="${T("search")}" ${s==="no result"?`value="${T("noResultWord")}"`:""}>`;
+ if(s==="no result")return top(T("listTitle"),T("count",n),add())+q+`<div class="empty"><p><b>${T("noResult")}</b></p>${btn(T("clear"),"list:normal")}</div>`;
+ if(s==="long")return top(T("listTitle"),T("count",{count:"12,480"}),add())+q+rows(A.long);
+ return top(T("listTitle"),T("count",n),s==="read only"?"":add())+(s==="read only"?note(T("readOnly"),"",0):"")+(s==="partial"?note(T("partial"),btn(T("again"),"list:normal")):"")+q+rows(s==="partial"?A.rows.slice(0,2):A.rows)},
+detail(s){const r=s==="long"?A.long[0]:A.rows[S.i]||A.rows[0],b=`<button class="back" data-go="list:normal">← ${T("listTitle")}</button>`;
+ if(s==="loading")return b+`<div class="bone" style="width:60%;height:26px"></div><ul class="list" style="margin-top:20px">${bones(3)}</ul>`;
+ if(s==="gone")return b+`<div class="empty"><h2>${T("goneTitle")}</h2><p class="soft">${T("goneText")}</p>${btn(T("toList"),"list:normal")}</div>`;
+ return b+top(E(r[0]),"")+(s==="saved"?note(T("saved"),btn(T("undo"),"detail:normal:"+S.i),0):"")+(s==="failed"?note(T("actionFailed"),btn(T("again"),"detail:saved:"+S.i)):"")+`<dl class="facts">${F.slice(1).map((f,j)=>`<div><dt>${E(f.name)}</dt><dd>${j+1===st?tag(r[st]):E(val(r,j+1))||"–"}</dd></div>`).join("")}</dl>`+
+ (s==="read only"?`<p class="soft small">${T("readOnly")}</p>`:`<div class="acts">${btn(E(A.action),"detail:saved:"+S.i,"go")}${btn(T("edit"),"form:filled")}${btn(T("remove"),"detail:delete:"+S.i)}</div>`)+(s==="delete"?ask(T("deleteTitle",{one:r[0]}),T("deleteText"),T("remove"),"list:normal","detail:normal:"+S.i):"")},
+form(s){const r=s==="new"?[]:s==="long"?A.long[0]:A.rows[S.i]||A.rows[0],w=s==="wrong",dis=s==="saving"?"disabled":"";
+ return `<button class="back" data-go="list:normal">← ${T("cancel")}</button>`+top(s==="new"||w?T("add"):T("edit"),"")+(s==="failed"?note(T("saveFailed"),btn(T("again"),"detail:saved")):"")+
+ F.map((f,j)=>{const bad=w&&(j===0||f.type==="number"),v=w?(j===0?"":f.type==="number"?"-3":r[j]):r[j]??"",id="f"+j;
+ return `<label class="field ${bad?"err":""}"><span>${E(f.name)}${f.unit?` (${E(f.unit)})`:""}${f.optional?` <i class="soft" style="font-style:normal;font-weight:400">${T("optional")}</i>`:""}</span>`+
+ (f.type==="status"?`<select ${dis}>${f.values.map(x=>`<option ${x===v?"selected":""}>${E(x)}</option>`).join("")}</select>`:`<input ${dis} type="${f.type==="number"?"text":f.type==="date"?"date":"text"}" ${f.type==="number"?'inputmode="decimal"':""} value="${E(v)}" ${bad?'aria-invalid="true"':""}>`)+
+ (bad?`<em>${j===0?T("needed",{field:f.name}):T("positive",{field:f.name})}</em>`:"")+`</label>`}).join("")+`<div class="acts">${btn(s==="saving"?T("saving"):T("save"),"detail:saved","go",dis)}</div>`},
+people(s){const me=A.people[0],l=s==="alone"?[me]:A.people;return top(T("people"),T("peopleText"))+(s==="sent"?note(T("sent",{mail:A.invite}),btn(T("undo"),"people:normal"),0):"")+
+ (s==="read only"?note(T("askOwner"),"",0):`<label class="field ${s==="already in"?"err":""}"><span>${T("email")}</span><input type="email" autocomplete="off" value="${s==="already in"?E(A.people[1].mail):""}">${s==="already in"?`<em>${T("already")}</em>`:""}</label><div class="acts" style="margin-bottom:24px">${btn(T("invite"),"people:sent","go")}</div>`)+
+ `<ul class="list">${l.map(p=>`<li><div class="row" style="cursor:default"><strong>${E(p.name)}</strong><span class="meta">${E(p.mail)}</span><span class="tag">${E(p.role)}</span></div></li>`).join("")}${s==="sent"?`<li><div class="row" style="cursor:default"><strong>${E(A.invite)}</strong><span class="meta">${T("waiting")}</span><span class="tag">${E(A.roles[1])}</span></div></li>`:""}</ul>`},
+plan(s){const p=A.plan,full=s==="limit",u=full?p.limit:Math.round(p.limit*.64);return top(T("plan"),"")+(s==="payment failed"?note(T("payFailed"),btn(T("card"),"plan:normal")):"")+(full?note(T("limitText",{limit:p.limit}),btn(T("upgrade"),"plan:normal","")):"")+
+ `<p class="price">${E(p.price)}</p><p class="soft">${T("planText",{plan:p.name,date:p.next})}</p><div style="margin:26px 0"><p><b>${T("used",{used:u,limit:p.limit})}</b></p><div class="meter ${full?"full":""}"><i style="width:${u/p.limit*100}%"></i></div><p class="soft small">${T("limitKeeps")}</p></div><div class="acts">${btn(T("upgrade"),"","go")}${btn(T("cancelPlan"),"plan:cancel")}</div>`+(s==="cancel"?ask(T("cancelTitle"),T("cancelText",{date:p.next}),T("cancelPlan"),"plan:normal","plan:normal"):"")}};
+function app(k,s){const nav=[["list",T("listTitle")],["people",T("people")],["plan",T("plan")]].map(([x,t])=>`<button data-go="${x}:normal" aria-current="${x===k||(x==="list"&&(k==="detail"||k==="form"))}">${t}</button>`).join("");
+ return `<div class="app"><div class="bar"><b>${E(A.name)}</b>${nav}</div><div class="main ${k==="list"?"":"narrow"}">${V[k](s)}</div></div>`}
+function draw(){const N=document.getElementById("nav"),b=(t,on,g)=>`<button aria-current="${on}" data-kit="${g}">${t}</button>`;
+ N.innerHTML=`<h1>${E(A.name)}</h1>`+Object.keys(STATES).map(k=>b(E(STATES[k].title),S.screen===k&&!S.all,"screen:"+k)).join("")+`<h2>State</h2>`+(S.all?"":Object.keys(STATES[S.screen].states).map(s=>b(s,S.state===s,"state:"+s)).join(""))+b("All states side by side",S.all,"all")+`<h2>View</h2>`+b("Phone",!S.wide,"phone")+b("Desktop",S.wide,"desk")+b("Dark",S.dark,"dark");
+ const list=S.all?Object.keys(STATES[S.screen].states):[S.state];
+ document.getElementById("stage").innerHTML=list.map(s=>`<div style="${S.wide?"width:100%":""}"><p class="cap">${E(STATES[S.screen].title)}: ${E(s)}<span>${E(STATES[S.screen].states[s])}</span></p><div class="frame ${S.wide?"desk":"phone"} ${S.dark?"dark":"light"}">${app(S.screen,s)}</div></div>`).join("");
+ history.replaceState(null,"","#"+[S.screen,S.state,S.wide?"desk":"phone",S.dark?"dark":"light",S.all?"all":""].join("/").replace(/ /g,"_"))}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]"),k=e.target.closest("[data-kit]");if(g){const[a,b,i]=g.dataset.go.split(":");S.screen=a;S.state=b;if(i!==undefined)S.i=+i;S.all=false;draw()}
+ else if(k){const[a,b]=k.dataset.kit.split(":");if(a==="screen"){S.screen=b;S.state=Object.keys(STATES[b].states)[0]}else if(a==="state")S.state=b;else if(a==="all")S.all=!S.all;else if(a==="dark")S.dark=!S.dark;else S.wide=a==="desk";draw()}});
+const h=decodeURIComponent(location.hash.slice(1)).replace(/_/g," ").split("/");if(STATES[h[0]]){S.screen=h[0];if(STATES[h[0]].states[h[1]])S.state=h[1];S.wide=h[2]==="desk";S.dark=h[3]==="dark";S.all=h[4]==="all"}else S.state=Object.keys(STATES.list.states)[0];draw()})();
+</script></body></html>
