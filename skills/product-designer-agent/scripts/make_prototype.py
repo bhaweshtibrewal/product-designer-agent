@@ -3,9 +3,11 @@
 
   make_prototype.py app.json --out prototype.html [--states states.md]
 
-app.json says what the app is about: its name, one thing people keep in it, the fields of that thing, a few rows, the main action, the
-people, the plan and three colours. See assets/sample-app.json. The result is one HTML file: five screens (list, one thing, form,
-people, plan), 31 states, phone and desktop, light and dark. It works without a server and loads nothing.
+app.json says what the app is about: its name, one thing people keep in it, the fields of that thing, a few rows, the main action and
+three colours. See assets/sample-app.json. The result is one HTML file: three screens (list, one thing, form) with 22 states, phone and
+desktop, light and dark. It works without a server and loads nothing. A People screen comes only with "people" or "roles", a Plan screen
+only with "plan" (name, price, limit, next; "grace_days" if a refused card keeps the plan working). Nothing about a team or a price is
+made up: up to five screens and 31 states.
 
 The "long" states use your own fields with very long names and big numbers, because that is where a layout breaks.
 Other languages: "words" in app.json replaces any text. --print-words lists them.
@@ -14,6 +16,7 @@ It does NOT decide whether the app is useful, and it is a drawing: nothing is st
 Standard library only, no network. Exit code: 0 made, 2 the file cannot be used (it says why).
 """
 import argparse
+import datetime
 import json
 import re
 import sys
@@ -47,12 +50,13 @@ WORDS = {
     "already": "This person is already here.", "waiting": "Invited, not here yet", "askOwner": "Ask the owner to invite somebody.",
     "plan": "Plan", "planText": "{plan}. Next payment on {date}.", "used": "{used} of {limit} {objects} used", "limitKeeps": "At the limit you keep everything. You only cannot add more.",
     "limitText": "You have all {limit} {objects} of this plan. Everything keeps working. Upgrade or delete one to add another.", "upgrade": "Upgrade",
-    "payFailed": "Your card was refused. Everything works for 7 more days.", "card": "Change card", "cancelPlan": "Cancel plan", "cancelTitle": "Cancel the plan?",
+    "payFailed": "Your card was refused. Change the card to keep this plan.", "card": "Change card", "cancelPlan": "Cancel plan", "cancelTitle": "Cancel the plan?",
     "cancelText": "It runs until {date}. After that you can look at everything and change nothing.",
 }
 
 # sentences that promise something: the owner says if they are true
 PROMISES = ["emptyText", "peopleText", "loadFailed", "deleteText", "saveFailed", "limitKeeps", "limitText", "payFailed", "cancelText"]
+SCREEN_OF = {"peopleText": "people", "limitKeeps": "plan", "limitText": "plan", "payFailed": "plan", "cancelText": "plan"}
 
 
 def die(message):
@@ -130,8 +134,19 @@ def load(path):
         for f, v in zip(fields, row):
             if f["type"] == "status" and v not in f["values"]:
                 die(f"row {n}: '{v}' is not a value of '{f['name']}'")
-            if f["type"] == "date" and v and not re.fullmatch(r"\d{4}-\d\d-\d\d", str(v)):
+            if f["type"] == "date" and v and not is_date(v):
                 die(f"row {n}: '{v}' is not a date like 2026-12-31")
+    roles = app.get("roles")
+    if roles is not None and not (isinstance(roles, list) and roles and all(isinstance(r, str) and r.strip() for r in roles)):
+        die("'roles' must be a list of names, such as [\"Owner\", \"Helper\"]")
+    plan = app.get("plan")
+    if plan is not None:
+        if not isinstance(plan, dict) or not {"name", "price", "limit", "next"} <= set(plan):
+            die("'plan' needs name, price, limit and next. Leave 'plan' out if the app has no plan yet")
+        for key in ("limit", "grace_days"):
+            v = plan.get(key, 1)
+            if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+                die(f"plan: '{key}' must be a whole number above 0")
     for key in ("background", "ink", "accent"):
         v = str(app.get(key, {"background": "#FFFFFF", "ink": "#17181A", "accent": "#17181A"}[key])).strip()
         v = "#" + "".join(c * 2 for c in v[1:]) if re.fullmatch(r"#[0-9A-Fa-f]{3}", v) else v
@@ -144,6 +159,13 @@ def load(path):
     if extra:
         die(f"'words' has unknown keys: {', '.join(sorted(extra))}. --print-words lists them")
     return app
+
+
+def is_date(v):
+    try:
+        return bool(re.fullmatch(r"\d{4}-\d\d-\d\d", str(v))) and bool(datetime.date.fromisoformat(str(v)))
+    except ValueError:
+        return False
 
 
 def fill(text, app):
@@ -167,27 +189,32 @@ def long_rows(app):
     return out
 
 
+def promises(app):
+    return [k for k in PROMISES if SCREEN_OF.get(k, "list") in app["states"]]
+
+
 def promise(key, app):
-    return app["words"][key].replace("{limit}", str(app["plan"]["limit"])).replace("{date}", str(app["plan"]["next"]))
+    plan = app.get("plan") or {}
+    return app["words"][key].replace("{limit}", str(plan.get("limit", ""))).replace("{date}", str(plan.get("next", "")))
 
 
 def prepare(app):
-    app["words"] = {k: fill(v, app) for k, v in {**WORDS, **(app.get("words") or {})}.items()}
-    app["states"] = {k: {"title": fill(t, app), "states": s} for k, (t, s) in STATES.items()}
+    team, plan = bool(app.get("people") or app.get("roles")), app.get("plan")
+    base = dict(WORDS)
+    if plan and plan.get("grace_days"):
+        base["payFailed"] = f"Your card was refused. Everything works for {plan['grace_days']} more days."
+    app["words"] = {k: fill(v, app) for k, v in {**base, **(app.get("words") or {})}.items()}
+    app["states"] = {k: {"title": fill(t, app), "states": s} for k, (t, s) in STATES.items() if (k != "people" or team) and (k != "plan" or plan)}
     app["long"] = long_rows(app)
     status = next((f for f in app["fields"] if f["type"] == "status"), None)
     app["alert"] = app.get("alert") or (status["values"][-1] if status else "")
     app["roles"] = (app.get("roles") or ["Owner", "Member"])[:4]
     if len(app["roles"]) < 2:
         app["roles"].append("Member")
-    app["people"] = app.get("people") or [{"name": "You", "mail": "you at example.com", "role": app["roles"][0]}, {"name": "Robin", "mail": "robin at example.com", "role": app["roles"][1]}]
-    if len(app["people"]) < 2 or not all(isinstance(p, dict) and {"name", "mail", "role"} <= set(p) for p in app["people"]):
+    app["people"] = app.get("people") or ([] if not team else [{"name": "You", "mail": "you at example.com", "role": app["roles"][0]}, {"name": "Robin", "mail": "robin at example.com", "role": app["roles"][1]}])
+    if team and len(app["people"]) < 2 or not all(isinstance(p, dict) and {"name", "mail", "role"} <= set(p) for p in app["people"]):
         die("'people' needs two or more, each with name, mail and role")
-    app["invite"] = app.get("invite") or "kim at example.com"
-    plan = {"name": "Small plan", "price": "9 a month", "limit": 50, "next": "1 February", **(app.get("plan") or {})}
-    if not isinstance(plan["limit"], int) or isinstance(plan["limit"], bool) or plan["limit"] < 1:
-        die("plan: 'limit' must be a whole number above 0")
-    app["plan"] = plan
+    app["invite"] = app.get("invite") or ("kim at example.com" if team else "")
     return app
 
 
@@ -217,11 +244,11 @@ def main(argv=None):
     if args.states:
         lines = ["# States of " + app["name"], "", "Fill the last column from your code. A row that says \"not built\" is a row your users will find.", "", "| Screen | State | When | Built? |", "|---|---|---|---|"]
         lines += [f"| {s['title']} | {n} | {w} | |" for s in app["states"].values() for n, w in s["states"].items()]
-        lines += ["", "## Is this true?", "", "The prototype promises these things. Correct each one before a user reads it.", ""] + [f"- [ ] {promise(k, app)}" for k in PROMISES]
+        lines += ["", "## Is this true?", "", "The prototype promises these things. Correct each one before a user reads it.", ""] + [f"- [ ] {promise(k, app)}" for k in promises(app)]
         Path(args.states).write_text("\n".join(lines) + "\n", encoding="utf-8")
     fixed = [f"{n}: text on the accent is {t['on']} ({contrast(t['on'], t['accent']):.1f}:1)" for n, t in themes.items()]
     print(f"{args.out}: {len(app['states'])} screens, {total} states, phone and desktop, light and dark. " + "; ".join(fixed))
-    print("IS THIS TRUE? The prototype promises:\n" + "\n".join("  " + promise(k, app) for k in PROMISES))
+    print("IS THIS TRUE? The prototype promises:\n" + "\n".join("  " + promise(k, app) for k in promises(app)))
     print("Open it in a browser. Start with 'All states side by side' on Phone.")
     return 0
 

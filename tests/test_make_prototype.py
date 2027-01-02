@@ -93,3 +93,20 @@ def test_other_language():
     d = run(changed(words={"add": "Pflanze anlegen"}))[2]
     page = (d / "p.html").read_text(encoding="utf-8")
     assert "Pflanze anlegen" in page and "Add a plant" not in page
+
+
+def test_no_invented_plan_or_people():
+    """Without 'plan' or 'people' in app.json there is no price, limit, grace period or team to promise."""
+    code, out, d = run({"name": "Tab", "object": "invoice", "objects": "invoices", "action": "Paid", "fields": [{"name": "Client"}, {"name": "Sum", "type": "number"}], "rows": [["Ada", "10"]]})
+    text = out + (d / "p.html").read_text(encoding="utf-8") + (d / "s.md").read_text(encoding="utf-8")
+    assert code == 0 and "3 screens" in out, out
+    for invented in ("Small plan", "9 a month", "7 more days", "Robin", "kim at example.com"):
+        assert invented not in text, invented
+    code, out, _ = run(changed(plan={"name": "Shop plan", "price": "12 euros a month", "limit": 50, "next": "1 February"}))
+    assert code == 0 and "5 screens" in out and "more days" not in out, out
+
+
+def test_impossible_dates_and_string_roles_say_why():
+    for bad, word in ((changed(rows=[["a", "b", 3, "2026-99-99", "Fine"]]), "date"), (changed(roles="Owner"), "roles"), (changed(roles=["Owner", ""]), "roles")):
+        code, out, _ = run(bad)
+        assert code == 2 and word in out, (word, out)

@@ -21,7 +21,7 @@
     {"name": "Ines", "mail": "ines at potplan.example", "role": "Owner"},
     {"name": "Bo", "mail": "bo at potplan.example", "role": "Helper"}
   ],
-  "plan": {"name": "Shop plan", "price": "12 euros a month", "limit": 50, "next": "1 February"},
+  "plan": {"name": "Shop plan", "price": "12 euros a month", "limit": 50, "next": "1 February", "grace_days": 7},
   "background": "#FFFFFF",
   "ink": "#17231C",
   "accent": "#1F7A4D"

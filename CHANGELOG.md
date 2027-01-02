@@ -2,6 +2,16 @@
 
 All notable changes to Product Designer are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+Script fixes only. Each has a test that failed before and passes now.
+
+- Fixed: `make_prototype.py` made up a team and a plan when `app.json` had none: a person called Robin, "Small plan", "9 a month" and
+  "Everything works for 7 more days". The People screen now comes only with `people` or `roles`. The Plan screen comes only with `plan`. A
+  grace period comes only from `plan.grace_days`. The sample keeps all five screens and 31 states.
+- Fixed: the usage bar on the Plan screen showed an invented count. It now counts your own rows.
+- Fixed: an impossible date such as 2026-99-99 and `roles` given as one word were accepted. Both now stop with a reason.
+
 ## v0.5.1
 
 - The page has a new title: "Product Designer: from an idea to screens you can click". What it runs in stands in the first line under it.
