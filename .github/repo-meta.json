@@ -1,5 +1,5 @@
 {
-  "description": "Product Designer Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from. Apache-2.0.",
+  "description": "Product Designer Agent: a free, open-source AI agent skill for any AI assistant or agent. It turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/product-designer-agent/",
   "topics": [
     "product-design",
@@ -12,16 +12,13 @@
     "prototyping",
     "interaction-design",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }
